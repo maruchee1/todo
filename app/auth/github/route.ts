@@ -25,7 +25,6 @@ export function GET(request: NextRequest) {
   url.searchParams.set("redirect_uri", callbackUrl(request));
   url.searchParams.set("scope", GITHUB_SCOPE);
   url.searchParams.set("state", state);
-  url.searchParams.set("allow_signup", "true");
 
   const response = NextResponse.redirect(url, 302);
   response.cookies.set(

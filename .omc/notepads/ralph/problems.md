@@ -1,3 +1,5 @@
 - 2026-12-01: 실행 시작 시 docs/를 다시 읽지 않아 사용자의 docs/PLAN.md를 놓치고 다른 구조로 먼저 구현함 → 전면 재구현. 실행 스킬 진입 시 프로젝트 문서를 다시 읽을 것.
 - 2026-12-02: `omc ralph closeout`은 --session 없이는 실패하고, 스토리에 architectVerified가 기록되기 전에는 거부한다(스킬 문서에는 없음). OMC 상태 루트가 프로젝트가 아닌 홈의 .omc로 잡힘.
 - 2026-12-02: 설치되지 않은 도구를 `npx`로 부르면 설치 확인 프롬프트에서 멈춰 600초 타임아웃. e2e는 PC 절전 중 1회 실패(재실행 시 통과).
+- 2026-12-05: `omc ralph verify`는 홈 ~/.omc를, `closeout`은 프로젝트 .omc/state를 상태 루트로 잡아 PRD/기준선을 양쪽에 복사해야 했다. closeout은 PRD 스토리에 architectVerified + 기준 revision이 있어야 하며, 손으로 쓴 PRD에는 없어서 OMC prd.js의 markStoryComplete/markStoryArchitectVerified로 채웠다.
+- 2026-12-05: Git Bash가 node/sed 인자 속 `/\/login/` 같은 문자열을 경로로 변환해 정규식이 깨졌다 → 정규식이 든 편집은 Edit 도구로.
