@@ -55,12 +55,12 @@ export default function WeeklyPlanPage({ params }: { params: Promise<{ id: strin
         <div className="space-y-4">
           <div className="flex flex-wrap items-center justify-between gap-2">
             <div className="flex flex-wrap items-center gap-2">
-              <Link href="/weekly" className="text-sm text-indigo-700 underline">
+              <Link href="/weekly" className="link">
                 ← 목록
               </Link>
-              <h2 className="font-semibold">{weekRangeLabel(toDateString(plan.weekStart))}</h2>
+              <h2 className="section-title">{weekRangeLabel(toDateString(plan.weekStart))}</h2>
               {linkedGoal && (
-                <Badge className="bg-indigo-50 text-indigo-700">1년 목표: {linkedGoal.title}</Badge>
+                <Badge>1년 목표: {linkedGoal.title}</Badge>
               )}
             </div>
             <div className="flex gap-2">
@@ -111,7 +111,7 @@ export default function WeeklyPlanPage({ params }: { params: Promise<{ id: strin
 
           {dialog === "delete" && (
             <Modal title="주간 계획 삭제" onClose={() => setDialog(null)}>
-              <p className="text-sm text-slate-700">
+              <p className="text-sm text-body">
                 이 주간 계획을 삭제할까요? 연결된 할 일은 남고, 연결과 요일 배치만 해제됩니다.
               </p>
               {deleteError && (

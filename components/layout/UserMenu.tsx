@@ -17,25 +17,22 @@ export function UserMenu() {
 
   if (!me) return null;
   return (
-    <div className="flex items-center gap-2">
+    <div className="flex min-w-0 items-center gap-2">
       {me.avatarUrl && (
         <Image
           src={me.avatarUrl}
           alt=""
-          width={28}
-          height={28}
+          width={32}
+          height={32}
           className="rounded-full"
           unoptimized
         />
       )}
-      <span className="text-sm text-slate-700" data-testid="current-user">
+      <span className="truncate text-sm font-medium" data-testid="current-user">
         {me.username}
       </span>
       <form action="/auth/logout" method="post">
-        <button
-          type="submit"
-          className="rounded-md px-2 py-1 text-sm text-slate-600 hover:bg-slate-100"
-        >
+        <button type="submit" className="btn-text whitespace-nowrap">
           로그아웃
         </button>
       </form>

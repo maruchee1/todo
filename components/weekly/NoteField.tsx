@@ -37,10 +37,10 @@ export function NoteField({ label, placeholder, initialValue, save }: Props) {
   return (
     <section className="card">
       <div className="mb-2 flex items-center justify-between">
-        <label htmlFor={id} className="font-semibold">
+        <label htmlFor={id} className="section-title">
           {label}
         </label>
-        <span role="status" className="text-xs text-slate-500">
+        <span role="status" className="text-xs text-muted">
           {status}
         </span>
       </div>

@@ -19,18 +19,18 @@ export function WeeklyPlanCard({
     <Link
       href={`/weekly/${plan._id}`}
       data-testid="weekly-plan-card"
-      className="card block space-y-2 hover:border-indigo-300"
+      className="card block space-y-3 hover:shadow-float"
     >
       <div className="flex flex-wrap items-center gap-2">
-        <h3 className="font-medium">{weekRangeLabel(toDateString(plan.weekStart))}</h3>
-        {isCurrent && <Badge className="bg-indigo-100 text-indigo-700">이번 주</Badge>}
+        <h3 className="text-base font-semibold">{weekRangeLabel(toDateString(plan.weekStart))}</h3>
+        {isCurrent && <Badge className="bg-ink text-white">이번 주</Badge>}
         {goalTitle && <Badge>{goalTitle}</Badge>}
       </div>
       <ProgressBar
         label={`주간 목표 ${done}/${plan.goals.length} 달성`}
         value={percent(done, plan.goals.length)}
       />
-      {plan.memo && <p className="truncate text-sm text-slate-600">{plan.memo}</p>}
+      {plan.memo && <p className="truncate text-sm text-muted">{plan.memo}</p>}
     </Link>
   );
 }

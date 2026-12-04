@@ -41,14 +41,14 @@ export default function DashboardPage() {
   return (
     <LoadGate state={state}>
       <div className="space-y-4">
-        <p className="text-sm text-slate-600">
+        <p className="text-sm text-muted">
           이번 주 <span className="font-medium">{weekStart && weekRangeLabel(weekStart)}</span>
         </p>
 
         {!plan ? (
-          <section aria-label="이번 주 계획" className="card border-indigo-200 bg-indigo-50">
-            <p className="font-medium">이번 주 계획이 아직 없습니다</p>
-            <p className="mt-1 text-sm text-slate-600">
+          <section aria-label="이번 주 계획" className="card">
+            <p className="section-title">이번 주 계획이 아직 없습니다</p>
+            <p className="mt-1 text-sm text-muted">
               {goals.length === 0
                 ? "1년 목표를 먼저 정하면 주간 계획과 할 일을 그 목표에 연결할 수 있습니다."
                 : "1년 목표를 바탕으로 이번 주에 집중할 목표를 정해 보세요."}
@@ -70,25 +70,25 @@ export default function DashboardPage() {
 
             <div className="grid gap-4 md:grid-cols-2">
               <section aria-label="상태별 할 일" className="card">
-                <h2 className="mb-3 font-semibold">상태별 할 일</h2>
+                <h2 className="section-title mb-4">상태별 할 일</h2>
                 <dl className="grid grid-cols-3 gap-2 text-center">
                   {TODO_STATUSES.map((status) => (
-                    <div key={status} className="rounded-md bg-slate-50 py-3">
-                      <dd data-testid={`summary-${status}`} className="text-2xl font-semibold">
+                    <div key={status} className="rounded-sm bg-surface-soft py-2">
+                      <dd data-testid={`summary-${status}`} className="text-[28px] font-bold">
                         {weekTodos.filter((t) => t.status === status).length}
                       </dd>
-                      <dt className="text-xs text-slate-600">{STATUS_LABELS[status]}</dt>
+                      <dt className="text-xs text-muted">{STATUS_LABELS[status]}</dt>
                     </div>
                   ))}
                 </dl>
               </section>
 
               <section aria-label="1년 목표별 이번 주 할 일" className="card">
-                <h2 className="mb-3 font-semibold">1년 목표별 이번 주 할 일</h2>
+                <h2 className="section-title mb-4">1년 목표별 이번 주 할 일</h2>
                 {goals.length === 0 ? (
-                  <p className="text-sm text-slate-500">
+                  <p className="text-sm text-muted">
                     아직 1년 목표가 없습니다.{" "}
-                    <Link href="/goals" className="text-indigo-700 underline">
+                    <Link href="/goals" className="link">
                       목표 작성하기
                     </Link>
                   </p>
@@ -112,8 +112,8 @@ export default function DashboardPage() {
             </div>
 
             <div className="flex items-center justify-between">
-              <h2 className="font-semibold">이번 주 할 일</h2>
-              <Link href={`/weekly/${plan._id}`} className="text-sm text-indigo-700 underline">
+              <h2 className="section-title">이번 주 할 일</h2>
+              <Link href={`/weekly/${plan._id}`} className="link">
                 주간 계획 열기
               </Link>
             </div>

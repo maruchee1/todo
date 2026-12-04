@@ -1,33 +1,74 @@
 @import "tailwindcss";
 
+/* 디자인 토큰: 흰 바탕, 먹색 글자, 강조색 하나(primary), 그림자 한 단계. */
+@theme {
+  --color-primary: #ff385c;
+  --color-primary-active: #e00b41;
+  --color-primary-disabled: #ffd1da;
+
+  --color-ink: #222222;
+  --color-body: #3f3f3f;
+  --color-muted: #6a6a6a;
+  --color-muted-soft: #929292;
+
+  --color-hairline: #dddddd;
+  --color-hairline-soft: #ebebeb;
+  --color-border-strong: #c1c1c1;
+  --color-surface-soft: #f7f7f7;
+  --color-surface-strong: #f2f2f2;
+
+  --color-error: #c13515;
+  --color-error-soft: #fdf0ed;
+  /* 지난 마감일 표시에 쓰는 red-600도 같은 오류색으로 맞춘다. */
+  --color-red-600: #c13515;
+
+  --radius-sm: 8px;
+  --radius-md: 14px;
+  --radius-xl: 32px;
+
+  --shadow-float:
+    rgba(0, 0, 0, 0.02) 0 0 0 1px, rgba(0, 0, 0, 0.04) 0 2px 6px 0,
+    rgba(0, 0, 0, 0.1) 0 4px 8px 0;
+
+  --font-sans:
+    "Circular", "Inter", "Pretendard", "Apple SD Gothic Neo", "Malgun Gothic", -apple-system,
+    system-ui, "Roboto", "Helvetica Neue", sans-serif;
+}
+
 body {
-  background: #f6f7f9;
-  color: #1c1f24;
-  font-family:
-    "Pretendard", "Apple SD Gothic Neo", "Malgun Gothic", system-ui, -apple-system,
-    "Segoe UI", sans-serif;
+  background: #ffffff;
+  color: var(--color-ink);
 }
 
 @layer components {
   .card {
-    @apply rounded-lg border border-slate-200 bg-white p-4 shadow-sm;
+    @apply rounded-md border border-hairline bg-white p-4 md:p-5;
   }
   .input {
-    @apply w-full rounded-md border border-slate-300 bg-white px-3 py-2 text-sm outline-none focus:border-indigo-500 focus:ring-2 focus:ring-indigo-200;
+    @apply h-14 w-full rounded-sm border border-hairline bg-white px-3 text-base text-ink outline-none placeholder:text-muted focus:border-ink focus:ring-1 focus:ring-ink disabled:bg-surface-soft disabled:text-muted;
+  }
+  textarea.input {
+    @apply h-auto py-3.5;
   }
   .btn {
-    @apply inline-flex items-center justify-center rounded-md border border-slate-300 bg-white px-3 py-2 text-sm font-medium text-slate-700 hover:bg-slate-50 disabled:cursor-not-allowed disabled:opacity-50;
+    @apply inline-flex h-12 cursor-pointer items-center justify-center rounded-sm border border-ink bg-white px-6 text-base font-medium whitespace-nowrap text-ink hover:bg-surface-soft focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink disabled:cursor-not-allowed disabled:border-border-strong disabled:text-muted-soft;
   }
   .btn-primary {
-    @apply inline-flex items-center justify-center rounded-md bg-indigo-600 px-3 py-2 text-sm font-medium text-white hover:bg-indigo-700 disabled:cursor-not-allowed disabled:opacity-50;
+    @apply inline-flex h-12 cursor-pointer items-center justify-center rounded-sm bg-primary px-6 text-base font-medium whitespace-nowrap text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink active:bg-primary-active disabled:cursor-not-allowed disabled:bg-primary-disabled;
   }
   .btn-text {
-    @apply rounded px-1.5 py-0.5 text-xs text-slate-500 hover:bg-slate-100 hover:text-slate-900;
+    @apply cursor-pointer rounded-sm px-1.5 py-1 text-sm text-ink underline-offset-2 hover:underline;
+  }
+  .link {
+    @apply text-sm font-medium text-ink underline underline-offset-2;
+  }
+  .section-title {
+    @apply text-xl leading-tight font-semibold tracking-[-0.18px];
   }
   .label {
-    @apply mb-1 block text-xs font-medium text-slate-600;
+    @apply mb-1.5 block text-sm font-medium text-muted;
   }
   .error {
-    @apply rounded-md bg-red-50 px-3 py-2 text-sm text-red-700;
+    @apply rounded-sm bg-error-soft px-3 py-2 text-sm text-error;
   }
 }

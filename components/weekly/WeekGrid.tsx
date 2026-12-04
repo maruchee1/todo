@@ -59,8 +59,8 @@ export function WeekGrid({ plan }: { plan: WeeklyPlan }) {
 
   return (
     <section aria-label="요일별 할 일" className="space-y-2">
-      <h2 className="font-semibold">요일별 할 일</h2>
-      <p className="text-xs text-slate-500">요일 칸을 눌러 그 요일에 할 일을 배치하세요.</p>
+      <h2 className="section-title">요일별 할 일</h2>
+      <p className="text-xs text-muted">요일 칸을 눌러 그 요일에 할 일을 배치하세요.</p>
       {error && pickingDay === null && (
         <p role="alert" className="error">
           {error}
@@ -72,9 +72,9 @@ export function WeekGrid({ plan }: { plan: WeeklyPlan }) {
           <div
             key={day}
             data-testid={`day-${day}`}
-            className="flex min-h-36 flex-col rounded-lg border border-slate-200 bg-slate-100 p-2"
+            className="flex min-h-36 flex-col rounded-md bg-surface-soft p-2"
           >
-            <h3 className="mb-2 text-xs font-semibold text-slate-700">
+            <h3 className="mb-2 text-xs font-semibold text-body">
               {label} {dates[column].slice(5).replace("-", "/")}
             </h3>
             <ul className="flex-1 space-y-1.5">
@@ -84,16 +84,16 @@ export function WeekGrid({ plan }: { plan: WeeklyPlan }) {
                   <li
                     key={todo._id}
                     data-testid="day-todo"
-                    className="rounded-md border border-slate-200 bg-white p-2 text-sm shadow-sm"
+                    className="rounded-sm border border-hairline bg-white p-2 text-sm"
                   >
                     <p
                       className={`break-words ${
-                        todo.status === "done" ? "text-slate-500 line-through" : ""
+                        todo.status === "done" ? "text-muted line-through" : ""
                       }`}
                     >
                       {todo.title}
                     </p>
-                    <div className="mt-1 flex items-center justify-between gap-1 text-xs text-slate-500">
+                    <div className="mt-1 flex items-center justify-between gap-1 text-xs text-muted">
                       <span>{STATUS_LABELS[todo.status]}</span>
                       <button
                         type="button"
@@ -109,7 +109,7 @@ export function WeekGrid({ plan }: { plan: WeeklyPlan }) {
             </ul>
             <button
               type="button"
-              className="btn-text mt-2 w-full border border-dashed border-slate-300 py-1.5"
+              className="btn-text mt-2 w-full border border-dashed border-border-strong py-2"
               aria-label={`${label}요일에 할 일 배치`}
               onClick={() => setPickingDay(day)}
             >
@@ -149,7 +149,7 @@ export function WeekGrid({ plan }: { plan: WeeklyPlan }) {
                       <button
                         type="button"
                         data-testid="day-candidate"
-                        className="flex w-full items-center justify-between gap-2 rounded-md border border-slate-200 bg-white px-3 py-2 text-left text-sm hover:border-indigo-300"
+                        className="flex w-full items-center justify-between gap-2 cursor-pointer rounded-sm border border-hairline bg-white px-3 py-3 text-left text-sm hover:shadow-float"
                         onClick={() => void place(todo, picking.day)}
                       >
                         <span className="min-w-0 break-words">{todo.title}</span>

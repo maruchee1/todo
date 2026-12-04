@@ -27,8 +27,8 @@ export function TodoCardBody({
     <>
       <div className="flex items-start justify-between gap-2">
         <p
-          className={`min-w-0 text-sm break-words ${
-            todo.status === "done" ? "text-slate-500 line-through" : ""
+          className={`min-w-0 text-base font-medium break-words ${
+            todo.status === "done" ? "text-muted line-through" : ""
           }`}
         >
           {todo.title}
@@ -41,22 +41,22 @@ export function TodoCardBody({
           <span
             data-testid="due-date"
             data-overdue={overdue}
-            className={overdue ? "font-medium text-red-600" : "text-slate-600"}
+            className={overdue ? "font-medium text-red-600" : "text-muted"}
           >
             마감 {toDateString(todo.dueDate)}
           </span>
         )}
-        {goalTitle && <Badge className="bg-indigo-50 text-indigo-700">{goalTitle}</Badge>}
+        {goalTitle && <Badge>{goalTitle}</Badge>}
       </div>
     </>
   );
 }
 
-const CARD_CLASS = "rounded-md border border-slate-200 bg-white p-3 shadow-sm";
+const CARD_CLASS = "rounded-md border border-hairline bg-white p-4";
 
 export function TodoCardOverlay(props: TodoCardInfo) {
   return (
-    <div className={`${CARD_CLASS} cursor-grabbing shadow-lg ring-2 ring-indigo-300`}>
+    <div className={`${CARD_CLASS} cursor-grabbing shadow-float`}>
       <TodoCardBody {...props} />
     </div>
   );
@@ -80,7 +80,7 @@ export function TodoCard({
       aria-label={todo.title}
       data-testid="todo-card"
       style={{ transform: CSS.Translate.toString(transform), transition }}
-      className={`${CARD_CLASS} cursor-grab touch-none outline-none focus-visible:ring-2 focus-visible:ring-indigo-400 ${
+      className={`${CARD_CLASS} cursor-grab touch-none outline-none focus-visible:ring-2 hover:shadow-float focus-visible:ring-ink ${
         isDragging ? "opacity-40" : ""
       }`}
     >

@@ -35,14 +35,14 @@ export default function WeeklyListPage() {
     <LoadGate state={state}>
       <div className="space-y-4">
         <div className="flex items-center justify-between gap-2">
-          <h2 className="font-semibold">최근 {RECENT_WEEKS}주</h2>
+          <h2 className="section-title">최근 {RECENT_WEEKS}주</h2>
           <button type="button" className="btn-primary" onClick={() => setCreating(true)}>
             주간 계획 만들기
           </button>
         </div>
 
         {recent.length === 0 ? (
-          <p className="py-8 text-center text-sm text-slate-500">
+          <p className="py-8 text-center text-sm text-muted">
             최근 {RECENT_WEEKS}주 동안의 주간 계획이 없습니다.
           </p>
         ) : (

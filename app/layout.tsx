@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { Suspense } from "react";
 import { Header } from "@/components/layout/Header";
-import { Sidebar } from "@/components/layout/Sidebar";
+import { PageTitle } from "@/components/layout/PageTitle";
 import "./globals.css";
 
 export const metadata: Metadata = {
@@ -12,17 +12,17 @@ export const metadata: Metadata = {
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="ko" className="h-full antialiased">
-      <body className="flex min-h-full flex-col md:flex-row">
+      <body className="flex min-h-full flex-col">
         {/* 현재 경로를 읽는 컴포넌트는 Suspense 안에 둔다. */}
         <Suspense>
-          <Sidebar />
+          <Header />
         </Suspense>
-        <div className="flex min-w-0 flex-1 flex-col">
+        <main className="mx-auto w-full max-w-[1280px] flex-1 px-4 py-6 md:px-10">
           <Suspense>
-            <Header />
+            <PageTitle />
           </Suspense>
-          <main className="w-full max-w-6xl flex-1 p-4 md:p-6">{children}</main>
-        </div>
+          {children}
+        </main>
       </body>
     </html>
   );

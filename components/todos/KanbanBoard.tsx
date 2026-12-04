@@ -134,7 +134,7 @@ export function KanbanBoard({ weeklyPlanId }: Props) {
   return (
     <section aria-label="칸반 보드" className="space-y-3">
       <div className="flex items-center justify-between gap-2">
-        <p className="text-xs text-slate-500">
+        <p className="text-xs text-muted">
           카드를 끌어서 옮기세요. 키보드로는 스페이스로 집고 화살표로 옮깁니다.
         </p>
         <button type="button" className="btn-primary shrink-0" onClick={() => setModal({})}>

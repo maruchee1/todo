@@ -68,7 +68,7 @@ export function WeeklyPlanForm({ plan, defaultDate = "", goals, onSubmit, onCanc
           onChange={(e) => setDate(e.target.value)}
         />
         {date && (
-          <p className="mt-1 text-xs text-slate-500">{weekRangeLabel(weekStartOf(date))}</p>
+          <p className="mt-1 text-xs text-muted">{weekRangeLabel(weekStartOf(date))}</p>
         )}
       </div>
 

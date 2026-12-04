@@ -42,7 +42,7 @@ export default function GoalsPage() {
     <LoadGate state={state}>
       <div className="space-y-4">
         <div className="flex items-center justify-between gap-2">
-          <p className="text-sm text-slate-600">올해 이루고 싶은 목표를 적고 진행 상황을 봅니다.</p>
+          <p className="text-sm text-muted">올해 이루고 싶은 목표를 적고 진행 상황을 봅니다.</p>
           <button
             type="button"
             className="btn-primary shrink-0"
@@ -53,7 +53,7 @@ export default function GoalsPage() {
         </div>
 
         {goals.length === 0 ? (
-          <p className="py-8 text-center text-sm text-slate-500">아직 1년 목표가 없습니다.</p>
+          <p className="py-8 text-center text-sm text-muted">아직 1년 목표가 없습니다.</p>
         ) : (
           <ul className="grid gap-3 md:grid-cols-2">
             {goals.map((goal) => (
@@ -94,7 +94,7 @@ export default function GoalsPage() {
 
         {dialog?.kind === "delete" && (
           <Modal title="목표 삭제" onClose={close}>
-            <p className="text-sm text-slate-700">
+            <p className="text-sm text-body">
               ‘{dialog.goal.title}’ 목표를 삭제할까요? 연결된 할 일과 주간 계획은 남고, 연결만
               해제됩니다.
             </p>

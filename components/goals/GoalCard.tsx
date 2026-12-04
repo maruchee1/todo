@@ -11,12 +11,12 @@ export function GoalCard({
   onDelete: () => void;
 }) {
   return (
-    <li data-testid="goal-card" className="card space-y-3">
+    <li data-testid="goal-card" className="card space-y-4">
       <div className="flex items-start justify-between gap-2">
         <div className="min-w-0">
-          <h3 className="font-medium break-words">{goal.title}</h3>
+          <h3 className="text-base font-semibold break-words">{goal.title}</h3>
           {goal.description && (
-            <p className="mt-1 text-sm break-words whitespace-pre-wrap text-slate-600">
+            <p className="mt-1 text-sm break-words whitespace-pre-wrap text-muted">
               {goal.description}
             </p>
           )}

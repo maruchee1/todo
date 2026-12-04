@@ -2,9 +2,9 @@ import { PRIORITY_LABELS, type Priority } from "@/types";
 import { Badge } from "./Badge";
 
 const STYLES: Record<Priority, string> = {
-  high: "bg-red-100 font-medium text-red-700",
-  medium: "bg-amber-100 font-medium text-amber-800",
-  low: "bg-slate-100 font-medium text-slate-600",
+  high: "bg-error-soft text-error",
+  medium: "bg-surface-strong text-ink",
+  low: "border border-hairline text-muted",
 };
 
 export function PriorityBadge({ priority }: { priority: Priority }) {

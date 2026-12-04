@@ -1,12 +1,12 @@
 export function Badge({
   children,
-  className = "bg-slate-100 text-slate-600",
+  className = "bg-surface-strong text-ink",
 }: {
   children: React.ReactNode;
   className?: string;
 }) {
   return (
-    <span className={`inline-block max-w-full truncate rounded px-1.5 py-0.5 text-xs ${className}`}>
+    <span className={`inline-block max-w-full truncate rounded-full px-2.5 py-0.5 text-xs font-medium ${className}`}>
       {children}
     </span>
   );

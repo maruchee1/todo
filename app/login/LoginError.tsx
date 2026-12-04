@@ -13,7 +13,7 @@ export function LoginError() {
   const error = useSearchParams().get("error");
   if (!error) return null;
   return (
-    <p role="alert" className="mt-4 rounded-md bg-red-50 px-3 py-2 text-sm text-red-700">
+    <p role="alert" className="error mt-4">
       {MESSAGES[error] ?? "로그인하지 못했습니다. 다시 시도하세요."}
     </p>
   );

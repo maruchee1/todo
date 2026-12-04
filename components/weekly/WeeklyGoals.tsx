@@ -23,14 +23,14 @@ export function WeeklyGoals({ plan, todos }: { plan: WeeklyPlan; todos: Todo[] }
 
   return (
     <section aria-label="주간 목표" className="card space-y-3">
-      <h2 className="font-semibold">
+      <h2 className="section-title">
         주간 목표{" "}
-        <span className="text-sm font-normal text-slate-500">
+        <span className="text-sm font-normal text-muted">
           {doneGoals}/{plan.goals.length} 달성
         </span>
       </h2>
       {plan.goals.length === 0 ? (
-        <p className="text-sm text-slate-500">아직 주간 목표가 없습니다.</p>
+        <p className="text-sm text-muted">아직 주간 목표가 없습니다.</p>
       ) : (
         <ul>
           {plan.goals.map((goal, index) => (

@@ -122,7 +122,7 @@ export function TodoForm({ todo, defaults, plans, goals, today, onSubmit, onCanc
         </div>
       </div>
       {pastDue && (
-        <p data-testid="past-due-warning" className="text-xs text-amber-700">
+        <p data-testid="past-due-warning" className="text-xs text-error">
           마감일이 오늘보다 이전입니다.
         </p>
       )}

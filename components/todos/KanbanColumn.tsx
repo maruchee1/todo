@@ -20,13 +20,13 @@ export function KanbanColumn({
       ref={setNodeRef}
       data-testid={`column-${status}`}
       data-over={isOver}
-      className={`min-h-40 rounded-lg border p-3 md:min-h-64 ${
-        isOver ? "border-indigo-400 bg-indigo-50" : "border-slate-200 bg-slate-100"
+      className={`min-h-40 rounded-md border p-3 md:min-h-64 ${
+        isOver ? "border-ink bg-surface-strong" : "border-transparent bg-surface-soft"
       }`}
     >
-      <h3 className="mb-3 flex items-center justify-between text-sm font-semibold">
+      <h3 className="mb-3 flex items-center justify-between text-base font-semibold">
         {STATUS_LABELS[status]}
-        <span className="rounded-full bg-white px-2 py-0.5 text-xs text-slate-600">
+        <span className="rounded-full bg-white px-2.5 py-0.5 text-xs text-muted">
           {todos.length}
         </span>
       </h3>

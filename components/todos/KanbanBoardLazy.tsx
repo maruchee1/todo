@@ -8,7 +8,7 @@ export const KanbanBoardLazy = dynamic(
   {
     ssr: false,
     loading: () => (
-      <p role="status" className="py-8 text-center text-sm text-slate-500">
+      <p role="status" className="py-8 text-center text-sm text-muted">
         칸반 보드를 불러오는 중…
       </p>
     ),
