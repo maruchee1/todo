@@ -1,0 +1,230 @@
+{
+  "version": "1.0.0",
+  "lastScanned": 1796472569816,
+  "projectRoot": "C:\\Users\\김종해\\todo",
+  "techStack": {
+    "languages": [
+      {
+        "name": "JavaScript/TypeScript",
+        "version": null,
+        "confidence": "high",
+        "markers": [
+          "package.json"
+        ]
+      },
+      {
+        "name": "TypeScript",
+        "version": null,
+        "confidence": "high",
+        "markers": [
+          "tsconfig.json"
+        ]
+      }
+    ],
+    "frameworks": [
+      {
+        "name": "next",
+        "version": "16.4.6",
+        "category": "fullstack"
+      },
+      {
+        "name": "react",
+        "version": "19.3.0",
+        "category": "frontend"
+      },
+      {
+        "name": "react-dom",
+        "version": "19.3.0",
+        "category": "frontend"
+      },
+      {
+        "name": "@playwright/test",
+        "version": "1.65.1",
+        "category": "testing"
+      },
+      {
+        "name": "vitest",
+        "version": "5.1.2",
+        "category": "testing"
+      }
+    ],
+    "packageManager": "npm",
+    "runtime": null
+  },
+  "build": {
+    "buildCommand": "npm run build",
+    "testCommand": "npm test",
+    "lintCommand": "npm run lint",
+    "devCommand": "npm run dev",
+    "scripts": {
+      "dev": "next dev",
+      "build": "next build",
+      "start": "next start",
+      "lint": "eslint",
+      "typecheck": "tsc --noEmit",
+      "test": "vitest run",
+      "db": "node scripts/dev-db.mjs",
+      "e2e": "next build && playwright test",
+      "migrate:todos": "node scripts/migrate-todos-user.mjs"
+    }
+  },
+  "conventions": {
+    "namingStyle": "camelCase/PascalCase",
+    "importStyle": "ES modules",
+    "testPattern": null,
+    "fileOrganization": null
+  },
+  "structure": {
+    "isMonorepo": false,
+    "workspaces": [],
+    "mainDirectories": [
+      "app",
+      "components",
+      "docs",
+      "lib",
+      "public",
+      "scripts",
+      "test"
+    ],
+    "gitBranches": null
+  },
+  "customNotes": [],
+  "directoryMap": {
+    "app": {
+      "path": "app",
+      "purpose": "Application code",
+      "fileCount": 6,
+      "lastAccessed": 1796472569700,
+      "keyFiles": [
+        "error.tsx",
+        "favicon.ico",
+        "globals.css",
+        "layout.tsx",
+        "loading.tsx"
+      ]
+    },
+    "components": {
+      "path": "components",
+      "purpose": "UI components",
+      "fileCount": 0,
+      "lastAccessed": 1796472569702,
+      "keyFiles": []
+    },
+    "docs": {
+      "path": "docs",
+      "purpose": "Documentation",
+      "fileCount": 4,
+      "lastAccessed": 1796472569717,
+      "keyFiles": [
+        "CLAUDE.md",
+        "LOGIN.md",
+        "PLAN.md",
+        "PRD.md"
+      ]
+    },
+    "e2e": {
+      "path": "e2e",
+      "purpose": null,
+      "fileCount": 1,
+      "lastAccessed": 1796472569721,
+      "keyFiles": [
+        "app.spec.ts"
+      ]
+    },
+    "lib": {
+      "path": "lib",
+      "purpose": "Library code",
+      "fileCount": 14,
+      "lastAccessed": 1796472569721,
+      "keyFiles": [
+        "api.ts",
+        "authCookies.ts",
+        "client.ts",
+        "fractionalIndex.ts",
+        "github.ts"
+      ]
+    },
+    "models": {
+      "path": "models",
+      "purpose": "Data models",
+      "fileCount": 5,
+      "lastAccessed": 1796472569722,
+      "keyFiles": [
+        "Goal.ts",
+        "Session.ts",
+        "Todo.ts",
+        "User.ts",
+        "WeeklyPlan.ts"
+      ]
+    },
+    "public": {
+      "path": "public",
+      "purpose": "Public files",
+      "fileCount": 0,
+      "lastAccessed": 1796472569723,
+      "keyFiles": []
+    },
+    "scripts": {
+      "path": "scripts",
+      "purpose": "Build/utility scripts",
+      "fileCount": 3,
+      "lastAccessed": 1796472569724,
+      "keyFiles": [
+        "dev-db.mjs",
+        "e2e-server.mjs",
+        "migrate-todos-user.mjs"
+      ]
+    },
+    "store": {
+      "path": "store",
+      "purpose": null,
+      "fileCount": 4,
+      "lastAccessed": 1796472569724,
+      "keyFiles": [
+        "goalSlice.ts",
+        "index.ts",
+        "todoSlice.ts",
+        "weeklySlice.ts"
+      ]
+    },
+    "test": {
+      "path": "test",
+      "purpose": "Test files",
+      "fileCount": 3,
+      "lastAccessed": 1796472569726,
+      "keyFiles": [
+        "auth.ts",
+        "global-setup.ts",
+        "setup.ts"
+      ]
+    },
+    "test-results": {
+      "path": "test-results",
+      "purpose": null,
+      "fileCount": 1,
+      "lastAccessed": 1796472569726,
+      "keyFiles": []
+    },
+    "types": {
+      "path": "types",
+      "purpose": "Type definitions",
+      "fileCount": 1,
+      "lastAccessed": 1796472569727,
+      "keyFiles": [
+        "index.ts"
+      ]
+    },
+    "app\\api": {
+      "path": "app\\api",
+      "purpose": "API routes",
+      "fileCount": 2,
+      "lastAccessed": 1796472569729,
+      "keyFiles": [
+        "api.test.ts",
+        "auth.test.ts"
+      ]
+    }
+  },
+  "hotPaths": [],
+  "userDirectives": []
+}

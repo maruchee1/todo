@@ -1,0 +1,26 @@
+{
+  "created_at": "2026-12-05T12:08:39.007Z",
+  "session_id": "62f1b0bf-40b9-4138-9cbe-25e38f4294a7",
+  "trigger": "auto",
+  "active_modes": {},
+  "todo_summary": {
+    "pending": 0,
+    "in_progress": 0,
+    "completed": 0
+  },
+  "wisdom_exported": true,
+  "background_jobs": {
+    "active": [],
+    "recent": [],
+    "stats": null
+  },
+  "plan_refs": {
+    "prd": {
+      "path": "C:\\Users\\김종해\\todo\\.omc\\state\\sessions\\62f1b0bf-40b9-4138-9cbe-25e38f4294a7\\prd.json",
+      "title": "todo-planner",
+      "status": "done",
+      "stories_total": 5,
+      "stories_completed": 5
+    }
+  }
+}
